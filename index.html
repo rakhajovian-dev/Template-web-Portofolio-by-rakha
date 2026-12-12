@@ -1,1 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nabil Rakha — Graphic Designer Portfolio</title>
+<meta name="description" content="Portofolio interaktif Nabil Rakha Haidar, graphic designer dan mahasiswa Hukum Ekonomi Syariah UIN Raden Mas Said Surakarta.">
+<meta name="theme-color" content="#030816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
 
+<!--
+  =====================================================================
+  PANDUAN MENGGANTI ASET (folder assets/)
+  - assets/hero-bg.jpg ............ latar hero (jika tidak ada, siluet gunung SVG dipakai)
+  - assets/profile-layer-1.jpg .... foto profil utama
+  - assets/profile-layer-2.jpg .... foto profil lapisan kedua (terlihat saat kursor/jari digeser)
+  - assets/project-1.jpg s.d. project-6.jpg ... poster proyek (rasio 3:4)
+  - assets/cert-1.jpg s.d. cert-4.jpg ......... sertifikat (landscape 16:10)
+  - assets/award-1.jpg s.d. award-2.jpg ....... penghargaan (landscape 16:10)
+  - assets/gallery-1.jpg s.d. gallery-5.jpg ... foto galeri miring
+  - assets/avatar-default.png ..... avatar default guestbook
+  - assets/cv-rakha.pdf ........... file CV (alternatif: cv-rakha.jpg / .png)
+  Untuk mengubah teks kartu portofolio, edit atribut data-* pada tiap
+  <article class="work-card"> di bagian #portfolio-grid.
+  =====================================================================
+-->
+
+<!-- Latar belakang: orb cair ambient -->
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<!-- ============ NAVIGASI + MASKOT ============ -->
+<header id="navbar">
+  <!-- Maskot chibi (posisi digeser otomatis oleh JS di atas menu aktif) -->
+  <div id="nav-mascot" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="58" rx="14" ry="3" fill="rgba(0,0,0,.35)"/>
+      <path class="mascot-hair" d="M14 30c0-13 8-20 18-20s18 7 18 20c-5-6-11-8-18-8s-13 2-18 8z" fill="#1e3a8a"/>
+      <circle class="mascot-head" cx="32" cy="34" r="17" fill="#fde6d3"/>
+      <path d="M15 31c4-8 10-11 17-11s13 3 17 11c-6-4-11-5-17-5s-11 1-17 5z" fill="#1e3a8a"/>
+      <circle class="mascot-eye" cx="25.5" cy="36" r="2.4" fill="#0f172a"/>
+      <circle class="mascot-eye" cx="38.5" cy="36" r="2.4" fill="#0f172a"/>
+      <circle cx="24.8" cy="35.2" r=".8" fill="#fff"/>
+      <circle cx="37.8" cy="35.2" r=".8" fill="#fff"/>
+      <circle cx="21" cy="41" r="2.6" fill="#fda4af" opacity=".75"/>
+      <circle cx="43" cy="41" r="2.6" fill="#fda4af" opacity=".75"/>
+      <path class="mascot-mouth" d="M28 42q4 4 8 0" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path class="mascot-arm" d="M49 44q7-3 8-10" stroke="#fde6d3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <nav id="nav-pill" aria-label="Navigasi utama">
+    <span id="nav-indicator" aria-hidden="true"></span>
+    <a href="#home" class="nav-link is-active" data-target="home">Home</a>
+    <a href="#about" class="nav-link" data-target="about">About</a>
+    <a href="#portfolio" class="nav-link" data-target="portfolio">Portfolio</a>
+    <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 1. HOME ============ -->
+<section id="home" class="hero">
+  <div class="hero-bg" data-parallax aria-hidden="true">
+    <img class="hero-img" src="assets/hero-bg.jpg" alt="" onerror="this.remove()">
+    <!-- Fallback: siluet pegunungan berlapis -->
+    <svg class="hero-mountains" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#030816"/><stop offset=".6" stop-color="#0b1b45"/><stop offset="1" stop-color="#1e3a8a"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="600" fill="url(#sky)"/>
+      <path d="M0 400l140-90 120 70 160-120 150 110 140-80 190 130 170-100 170 90 200-60v250H0z" fill="#0f2557" opacity=".75"/>
+      <path d="M0 470l120-70 140 60 150-100 180 120 160-90 180 110 160-70 190 80v200H0z" fill="#0a1a42"/>
+      <path d="M0 540l160-60 170 50 180-70 190 70 170-50 190 60 180-40v140H0z" fill="#050d26"/>
+    </svg>
+    <div class="particles" id="hero-particles"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">Welcome<br>to my portfolio</h1>
+    <p class="hero-sub">Nabil Rakha — Graphic Designer</p>
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section id="about" class="section">
+  <h2 class="section-title">About Me</h2>
+
+  <!-- Grid 5 item: desktop 3 kolom (greet | foto | bio, cv | foto | proj); mobile 1 kolom -->
+  <div class="about-grid">
+    <div class="about-greet">
+      <h3>Hi, I'm Nabil Rakha</h3>
+      <p class="muted">Graphic Designer &amp; Mahasiswa HES</p>
+    </div>
+
+    <div id="profile-photo-box" class="glass photo-box">
+      <img src="assets/profile-layer-1.jpg" alt="Foto profil Nabil Rakha" class="photo-base" onerror="this.style.opacity=0">
+      <div id="profile-layer-top" class="photo-top">
+        <img src="assets/profile-layer-2.jpg" alt="" aria-hidden="true" onerror="this.style.opacity=0">
+      </div>
+    </div>
+
+    <div class="about-bio">
+      <p>Saya Nabil Rakha Haidar, mahasiswa Program Studi Hukum Ekonomi Syariah (HES) di UIN Raden Mas Said Surakarta yang memiliki ketertarikan mendalam di bidang graphic design. Tumbuh pada pola pikir analitis dari latar belakang akademis dengan kreativitas visual, saya berfokus menciptakan desain grafis dan konten visual yang estetis, komunikatif, serta tepat sasaran menggunakan CorelDRAW, Canva, Pixellab, CapCut, hingga Alight Motion.</p>
+    </div>
+
+    <div class="about-cv"><button id="btn-cv" class="btn glass-btn" type="button">View CV</button></div>
+    <div class="about-proj"><button id="btn-projects" class="btn glass-btn" type="button">View Projects</button></div>
+  </div>
+
+  <!-- Education & Experience -->
+  <div class="edu-exp">
+    <article class="glass card">
+      <h3>Education</h3>
+      <ol class="timeline">
+        <li><span class="num">01</span><div><strong>UIN Raden Mas Said Surakarta</strong><p>S1 Hukum Ekonomi Syariah (HES)</p><time>2023 – Sekarang</time></div></li>
+        <li><span class="num">02</span><div><strong>SMK Roudlotul Mubtadiin Balekambang Jepara</strong><p>Teknik Komputer &amp; Jaringan</p><time>2021 – 2024</time></div></li>
+        <li><span class="num">03</span><div><strong>MTs Roudlotul Mubtadiin Balekambang Jepara</strong><p>Madrasah Tsanawiyah</p><time>2018 – 2021</time></div></li>
+      </ol>
+    </article>
+    <article class="glass card">
+      <h3>Experience</h3>
+      <ol class="timeline">
+        <li><span class="num">01</span><div><strong>Ikatan Mahasiswa Grobogan se Solo Raya (IMAGRO-SR)</strong><p>Ketua Umum</p><time>2026 – 2027</time></div></li>
+        <li><span class="num">02</span><div><strong>Ikatan Mahasiswa Grobogan se Solo Raya (IMAGRO-SR)</strong><p>Media Komunikasi dan Informasi (MEDKOMINFO)</p><time>2025 – 2026</time></div></li>
+        <li><span class="num">03</span><div><strong>Himpunan Mahasiswa Program Studi Hukum Ekonomi Syariah (HMPS HES)</strong><p>Staff Divisi Riset &amp; Keilmuan</p><time>2025 – 2026</time></div></li>
+        <li><span class="num">04</span><div><strong>Keluarga Mahasiswa Nahdlatul (KMNU)</strong><p>Staff Divisi Riset &amp; Keilmuan</p><time>2025 – 2026</time></div></li>
+      </ol>
+    </article>
+  </div>
+
+  <!-- Folder 3D -->
+  <div class="folders">
+    <article class="folder-card" data-tab="projects" tabindex="0" role="button" aria-label="Buka tab Projects">
+      <div class="folder-tab"></div>
+      <div class="folder-peeks" aria-hidden="true"><span class="folder-peek"></span><span class="folder-peek"></span><span class="folder-peek"></span></div>
+      <div class="folder-front glass">
+        <svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="8" r="1.4"/></svg>
+        <h4>Projects</h4><p class="muted">6+ Projects</p>
+      </div>
+    </article>
+    <article class="folder-card" data-tab="certificates" tabindex="0" role="button" aria-label="Buka tab Certificates">
+      <div class="folder-tab"></div>
+      <div class="folder-peeks" aria-hidden="true"><span class="folder-peek"></span><span class="folder-peek"></span><span class="folder-peek"></span></div>
+      <div class="folder-front glass">
+        <svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M8 8h8M8 12h5M9 17l-1 4 4-2 4 2-1-4"/></svg>
+        <h4>Certificates</h4><p class="muted">Certificates</p>
+      </div>
+    </article>
+    <article class="folder-card" data-tab="awards" tabindex="0" role="button" aria-label="Buka tab Awards">
+      <div class="folder-tab"></div>
+      <div class="folder-peeks" aria-hidden="true"><span class="folder-peek"></span><span class="folder-peek"></span><span class="folder-peek"></span></div>
+      <div class="folder-front glass">
+        <svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>
+        <h4>Awards</h4><p class="muted">Awards</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Software Skill -->
+  <h3 class="sub-title">Software Skill</h3>
+  <div class="skills">
+    <article class="glass skill"><h4>CorelDRAW</h4><p>Vector Illustration &amp; Print Layout</p></article>
+    <article class="glass skill"><h4>Adobe Photoshop</h4><p>Photo Manipulation &amp; Visual Retouching</p></article>
+    <article class="glass skill"><h4>Canva</h4><p>Rapid Social Media &amp; Presentation Design</p></article>
+    <article class="glass skill"><h4>PixelLab</h4><p>Mobile Typography &amp; Poster Composition</p></article>
+    <article class="glass skill"><h4>CapCut</h4><p>Dynamic Video Editing &amp; Reels Content</p></article>
+    <article class="glass skill"><h4>Alight Motion</h4><p>Motion Graphics &amp; Visual Effects</p></article>
+  </div>
+</section>
+
+<!-- ============ 3. PORTFOLIO ============ -->
+<section id="portfolio" class="section">
+  <h2 class="section-title">Portfolio</h2>
+
+  <div class="tabs glass" role="tablist" aria-label="Kategori portofolio">
+    <span id="tab-indicator" aria-hidden="true"></span>
+    <button class="tab-btn is-active" data-filter="projects" role="tab" aria-selected="true" type="button">Projects</button>
+    <button class="tab-btn" data-filter="certificates" role="tab" aria-selected="false" type="button">Certificates</button>
+    <button class="tab-btn" data-filter="awards" role="tab" aria-selected="false" type="button">Awards</button>
+  </div>
+
+  <!--
+    Tiap kartu memakai atribut data-category (projects | certificates | awards).
+    Kartu certificates & awards wajib punya class "is-landscape" (rasio 16/10).
+    Data modal diambil dari data-title, data-year, data-type, data-tags, data-desc, data-img.
+  -->
+  <div id="portfolio-grid" class="work-grid">
+
+    <!-- PROJECTS (6) -->
+    <article class="work-card glass" data-category="projects" data-title="Poster Event Kampus" data-year="2025" data-type="Poster" data-tags="CorelDRAW, Photoshop" data-desc="Konsep poster acara kampus dengan komposisi tipografi tegas dan palet biru malam. Ganti deskripsi ini dengan cerita konsep karyamu." data-img="assets/project-1.jpg">
+      <div class="work-media"><img src="assets/project-1.jpg" alt="Poster Event Kampus" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Poster Event Kampus</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+    <article class="work-card glass" data-category="projects" data-title="Feed Instagram Organisasi" data-year="2025" data-type="Social Media" data-tags="Canva, PixelLab" data-desc="Rangkaian konten feed untuk media informasi organisasi dengan identitas visual konsisten. Ganti deskripsi ini." data-img="assets/project-2.jpg">
+      <div class="work-media"><img src="assets/project-2.jpg" alt="Feed Instagram Organisasi" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Feed Instagram Organisasi</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+    <article class="work-card glass" data-category="projects" data-title="Logo &amp; Identitas Visual" data-year="2024" data-type="Branding" data-tags="CorelDRAW" data-desc="Perancangan logo vektor beserta panduan penggunaan warna dan tipografi. Ganti deskripsi ini." data-img="assets/project-3.jpg">
+      <div class="work-media"><img src="assets/project-3.jpg" alt="Logo dan Identitas Visual" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Logo &amp; Identitas Visual</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+    <article class="work-card glass" data-category="projects" data-title="Reels Dokumentasi Kegiatan" data-year="2025" data-type="Video" data-tags="CapCut, Alight Motion" data-desc="Video pendek dokumentasi kegiatan dengan transisi dinamis dan motion text. Ganti deskripsi ini." data-img="assets/project-4.jpg">
+      <div class="work-media"><img src="assets/project-4.jpg" alt="Reels Dokumentasi Kegiatan" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Reels Dokumentasi Kegiatan</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+    <article class="work-card glass" data-category="projects" data-title="Banner &amp; Spanduk Acara" data-year="2024" data-type="Print" data-tags="CorelDRAW" data-desc="Layout cetak banner dengan resolusi siap produksi. Ganti deskripsi ini." data-img="assets/project-5.jpg">
+      <div class="work-media"><img src="assets/project-5.jpg" alt="Banner dan Spanduk Acara" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Banner &amp; Spanduk Acara</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+    <article class="work-card glass" data-category="projects" data-title="Motion Graphic Intro" data-year="2026" data-type="Motion" data-tags="Alight Motion" data-desc="Animasi intro singkat dengan efek visual bertema liquid. Ganti deskripsi ini." data-img="assets/project-6.jpg">
+      <div class="work-media"><img src="assets/project-6.jpg" alt="Motion Graphic Intro" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Motion Graphic Intro</h4><button class="btn-sm" type="button">Details</button></div>
+    </article>
+
+    <!-- CERTIFICATES (landscape) -->
+    <article class="work-card glass is-landscape" data-category="certificates" data-title="Sertifikat Pelatihan Desain Grafis" data-year="2024" data-type="Certificate" data-tags="Nama Penerbit" data-desc="Sertifikat kelulusan pelatihan desain grafis. Ganti dengan keterangan sertifikatmu." data-img="assets/cert-1.jpg">
+      <div class="work-media"><img src="assets/cert-1.jpg" alt="Sertifikat Pelatihan Desain Grafis" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Pelatihan Desain Grafis</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+    <article class="work-card glass is-landscape" data-category="certificates" data-title="Sertifikat Seminar Nasional" data-year="2025" data-type="Certificate" data-tags="Nama Penerbit" data-desc="Sertifikat peserta seminar nasional. Ganti dengan keterangan sertifikatmu." data-img="assets/cert-2.jpg">
+      <div class="work-media"><img src="assets/cert-2.jpg" alt="Sertifikat Seminar Nasional" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Seminar Nasional</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+    <article class="work-card glass is-landscape" data-category="certificates" data-title="Sertifikat Kepanitiaan" data-year="2025" data-type="Certificate" data-tags="Nama Penerbit" data-desc="Sertifikat kepanitiaan kegiatan organisasi. Ganti dengan keterangan sertifikatmu." data-img="assets/cert-3.jpg">
+      <div class="work-media"><img src="assets/cert-3.jpg" alt="Sertifikat Kepanitiaan" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Kepanitiaan Kegiatan</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+    <article class="work-card glass is-landscape" data-category="certificates" data-title="Sertifikat Kompetensi Digital" data-year="2024" data-type="Certificate" data-tags="Nama Penerbit" data-desc="Sertifikat kompetensi bidang digital. Ganti dengan keterangan sertifikatmu." data-img="assets/cert-4.jpg">
+      <div class="work-media"><img src="assets/cert-4.jpg" alt="Sertifikat Kompetensi Digital" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Kompetensi Digital</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+
+    <!-- AWARDS (landscape) -->
+    <article class="work-card glass is-landscape" data-category="awards" data-title="Piagam Penghargaan Kontributor" data-year="2025" data-type="Award" data-tags="Nama Penyelenggara" data-desc="Piagam penghargaan atas kontribusi kegiatan. Ganti dengan keterangan penghargaanmu." data-img="assets/award-1.jpg">
+      <div class="work-media"><img src="assets/award-1.jpg" alt="Piagam Penghargaan Kontributor" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Penghargaan Kontributor</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+    <article class="work-card glass is-landscape" data-category="awards" data-title="Piagam Juara Lomba Desain" data-year="2024" data-type="Award" data-tags="Nama Penyelenggara" data-desc="Piagam juara lomba desain. Ganti dengan keterangan penghargaanmu." data-img="assets/award-2.jpg">
+      <div class="work-media"><img src="assets/award-2.jpg" alt="Piagam Juara Lomba Desain" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="work-info"><h4>Juara Lomba Desain</h4><button class="btn-sm" type="button">View Certificate</button></div>
+    </article>
+  </div>
+
+  <!-- Galeri foto miring -->
+  <h3 class="sub-title">Gallery</h3>
+  <div class="gallery" id="gallery">
+    <figure class="polaroid glass" style="--r:-6deg" tabindex="0"><img src="assets/gallery-1.jpg" alt="Foto galeri 1" loading="lazy" onerror="this.style.opacity=0"><figcaption>Momen kegiatan organisasi</figcaption></figure>
+    <figure class="polaroid glass" style="--r:4deg" tabindex="0"><img src="assets/gallery-2.jpg" alt="Foto galeri 2" loading="lazy" onerror="this.style.opacity=0"><figcaption>Proses desain di studio</figcaption></figure>
+    <figure class="polaroid glass" style="--r:-3deg" tabindex="0"><img src="assets/gallery-3.jpg" alt="Foto galeri 3" loading="lazy" onerror="this.style.opacity=0"><figcaption>Dokumentasi acara kampus</figcaption></figure>
+    <figure class="polaroid glass" style="--r:6deg" tabindex="0"><img src="assets/gallery-4.jpg" alt="Foto galeri 4" loading="lazy" onerror="this.style.opacity=0"><figcaption>Kebersamaan tim</figcaption></figure>
+    <figure class="polaroid glass" style="--r:-5deg" tabindex="0"><img src="assets/gallery-5.jpg" alt="Foto galeri 5" loading="lazy" onerror="this.style.opacity=0"><figcaption>Di balik layar karya</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 4. CONTACT ============ -->
+<section id="contact" class="section">
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid">
+
+    <div class="glass card">
+      <h3>Hubungi</h3>
+      <form id="contact-form" novalidate>
+        <label for="contact-name">Nama</label>
+        <input id="contact-name" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
+        <label for="contact-email">Email / Kontak</label>
+        <input id="contact-email" name="kontak" type="text" autocomplete="email" placeholder="Email atau nomor WhatsApp" required>
+        <label for="contact-message">Pesan</label>
+        <textarea id="contact-message" name="pesan" rows="4" placeholder="Tulis pesanmu di sini" required></textarea>
+        <div class="form-actions">
+          <button class="btn glass-btn" type="submit" data-via="wa">Kirim via WhatsApp</button>
+          <button class="btn glass-btn" type="submit" data-via="email">Kirim via Email</button>
+        </div>
+      </form>
+
+      <h3 class="find-title">Find Me</h3>
+      <div class="find-me">
+        <a class="find-link glass-btn" href="https://www.instagram.com/_rrakhhaaa?fqnt=bGpybnNueWxnZGds" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@_rrakhhaaa</small></a>
+        <a class="find-link glass-btn" href="https://www.tiktok.com/@rakhaaa.29" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@rakhaaa.29</small></a>
+        <a class="find-link glass-btn" href="https://wa.me/message/4IEI73LZUBSIA1" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small>Chat langsung</small></a>
+        <a class="find-link glass-btn" href="mailto:nabilrakha17@gmail.com"><span>Email</span><small>nabilrakha17@gmail.com</small></a>
+      </div>
+    </div>
+
+    <div class="glass card">
+      <h3>Tulis Komentar</h3>
+      <form id="guestbook-form" novalidate>
+        <label for="guest-name">Nama</label>
+        <input id="guest-name" name="nama" type="text" maxlength="40" placeholder="Nama kamu" required>
+        <label for="guest-message">Pesan / Kesan</label>
+        <textarea id="guest-message" name="pesan" rows="3" maxlength="300" placeholder="Tulis kesanmu" required></textarea>
+        <div class="avatar-row">
+          <img id="guest-avatar-preview" src="assets/avatar-default.png" alt="Pratinjau foto profil" width="56" height="56">
+          <div>
+            <label for="guest-avatar">Foto profil (opsional)</label>
+            <input id="guest-avatar" name="avatar" type="file" accept="image/*">
+          </div>
+        </div>
+        <button class="btn glass-btn" type="submit">Kirim Komentar</button>
+      </form>
+
+      <h3 class="find-title">Komentar</h3>
+      <div id="guestbook-list" aria-live="polite">
+        <p class="muted empty">Belum ada komentar. Jadilah yang pertama.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Nabil Rakha Haidar. Dibuat dengan HTML, CSS, dan JavaScript murni.</p>
+</footer>
+
+<!-- ============ MODAL DETAIL KARYA / SERTIFIKAT ============ -->
+<div id="modal-detail" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel glass">
+    <button class="modal-close" type="button" data-close aria-label="Tutup">&times;</button>
+    <div class="modal-media"><img id="modal-img" src="" alt=""></div>
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <p class="modal-meta"><span id="modal-year"></span> · <span id="modal-type"></span></p>
+      <div id="modal-tags" class="tags"></div>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL PRATINJAU CV ============ -->
+<div id="modal-cv" class="modal" role="dialog" aria-modal="true" aria-labelledby="cv-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel modal-wide glass">
+    <button class="modal-close" type="button" data-close aria-label="Tutup">&times;</button>
+    <h3 id="cv-title">Curriculum Vitae</h3>
+    <!-- Jika memakai gambar, ganti src menjadi assets/cv-rakha.jpg atau .png (JS dapat menyesuaikan) -->
+    <iframe id="cv-viewer" title="Pratinjau CV Nabil Rakha" src="about:blank" data-src="assets/cv-rakha.pdf#toolbar=0"></iframe>
+    <p class="muted cv-note">Jika pratinjau tidak tampil di HP, gunakan tombol di bawah.</p>
+    <div class="form-actions">
+      <a id="cv-fullscreen" class="btn glass-btn" href="assets/cv-rakha.pdf" target="_blank" rel="noopener">Buka Layar Penuh</a>
+      <a id="cv-download" class="btn glass-btn" href="assets/cv-rakha.pdf" download>Unduh CV</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
