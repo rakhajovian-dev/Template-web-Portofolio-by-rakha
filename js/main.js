@@ -287,13 +287,14 @@
     if (!box || !top) return;
     let hideTimer = null;
 
+    // Variabel CSS di-set pada box agar terbaca oleh layer 1 (yang dilubangi) dan cincin cahaya
     const reveal = (e) => {
       const r = box.getBoundingClientRect();
-      top.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      top.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      top.style.setProperty('--rad', Math.round(Math.max(70, r.width * 0.3)) + 'px');
+      box.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      box.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      box.style.setProperty('--rad', Math.round(Math.max(110, r.width * 0.42)) + 'px');
     };
-    const hide = () => top.style.setProperty('--rad', '0px');
+    const hide = () => box.style.setProperty('--rad', '0px');
 
     box.addEventListener('pointerenter', (e) => { clearTimeout(hideTimer); reveal(e); });
     box.addEventListener('pointerdown', (e) => { clearTimeout(hideTimer); reveal(e); });
@@ -768,4 +769,3 @@
 
   init();
 })();
-
