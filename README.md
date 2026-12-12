@@ -1,7 +1,6 @@
 # Template-web-Portofolio-by-rakha
-# Template Web Portofolio by Rakha
 
-Template website portofolio desain grafis interaktif bergaya **Liquid Glass**. Dibangun dengan HTML, CSS, dan JavaScript murni tanpa build-step, jadi bisa langsung di-deploy ke **GitHub Pages**.
+Template website portofolio desain grafis interaktif bergaya **Liquid Glass**. Dibangun dengan HTML, CSS, dan JavaScript murni tanpa build-step, jadi bisa langsu⁸ng di-deploy ke **GitHub Pages**.
 
 **Demo:** https://rakhajovian-dev.github.io/Template-web-Portofolio-by-rakha/
 
