@@ -284,12 +284,32 @@ button { cursor: pointer; }
 .about-cv { grid-area: cv; align-self: start; }
 .about-proj { grid-area: proj; align-self: start; }
 #profile-photo-box { grid-area: photo; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 30px; touch-action: pan-y; cursor: crosshair; }
-.photo-base, .photo-top, .photo-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.photo-top {
+/* Efek "hapus layer 1": layer 2 ada di bawah, layer 1 di atas dilubangi mengikuti kursor.
+   --mx, --my, --rad di-set JS pada #profile-photo-box. --rad dianimasikan agar membesar/mengecil halus. */
+@property --rad { syntax: "<length>"; inherits: true; initial-value: 0px; }
+#profile-photo-box {
   --mx: 50%; --my: 50%; --rad: 0px;
-  clip-path: circle(var(--rad) at var(--mx) var(--my));
-  transition: clip-path 0.18s ease-out;
+  transition: --rad 0.4s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.photo-base, .photo-top, .photo-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-top { z-index: 0; pointer-events: none; }
+.photo-base {
+  z-index: 1;
+  /* tengah transparan (layer 1 hilang), tepi memudar halus (gradient blur) kembali ke penuh */
+  -webkit-mask-image: radial-gradient(circle var(--rad) at var(--mx) var(--my),
+    transparent 0%, transparent 38%, rgba(0, 0, 0, 0.25) 56%, rgba(0, 0, 0, 0.7) 80%, #000 100%);
+  mask-image: radial-gradient(circle var(--rad) at var(--mx) var(--my),
+    transparent 0%, transparent 38%, rgba(0, 0, 0, 0.25) 56%, rgba(0, 0, 0, 0.7) 80%, #000 100%);
+}
+/* cincin cahaya tipis mengikuti kursor */
+#profile-photo-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
+  background: radial-gradient(circle var(--rad) at var(--mx) var(--my),
+    transparent 60%, rgba(56, 189, 248, 0.22) 85%, transparent 100%);
 }
 
 /* ---------- 7. EDUCATION & EXPERIENCE ---------- */
